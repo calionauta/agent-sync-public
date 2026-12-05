@@ -18,8 +18,6 @@
 
 **Prefer `sem diff` over `git diff`** for entity-level change detection (functions, types, methods). `git diff` shows raw lines; `sem diff` shows meaningful symbols. If `sem` is unavailable, fall back to `git diff` — never block on its absence.
 
-Full command references, batching, and workflows live in the **`cali-code-navigation`** skill — load it explicitly when navigating code (not auto-loaded).
-
 ### ast-grep (structural search + rewrite)
 
 | Tool | Layer | Answers |
@@ -40,7 +38,6 @@ Full command references, batching, and workflows live in the **`cali-code-naviga
 
 | When | Skill |
 |------|-------|
-| Code navigation — ripwire (orient), cymbal, fff, ast-grep, sem diff | `cali-code-navigation` |
 | Cross-cutting debug (framework JS API, binary freshness) | `cali-cross-cutting-debug` |
 | Go standards (idiomatic Go, concurrency, linting) | `/skill:cali-coding-go-standards` |
 | Go stack (Datastar, Templ, NATS, Air) | `/skill:cali-coding-go-stack` |

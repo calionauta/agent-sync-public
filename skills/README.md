@@ -6,7 +6,6 @@ Published from [agent-sync-public](https://github.com/calionauta/agent-sync-publ
 ### LOCAL
 - calionauta-agents-md-generator
 - calionauta-agents-md-validator
-- calionauta-code-navigation
 - calionauta-coding-codebase-spec
 - calionauta-coding-go-standards
 - calionauta-coding-starhtml
