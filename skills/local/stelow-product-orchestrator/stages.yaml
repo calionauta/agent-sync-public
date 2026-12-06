@@ -13,7 +13,7 @@ tools:
     fusion: fn_ask_question
     generic: ask_user_question
   visual_review:
-    pi: plannotator
+    pi: null
     fusion: null
     generic: null
   subagent:
