@@ -1,8 +1,8 @@
 vendored:
 - name: first-reader
   url: https://github.com/Shubhamsaboo/awesome-llm-apps
-  ref: main
-  commit: 6c16b23f1bacd0fdf240bb5141ef45e59e82c306
+  ref: 152095ab55af8fcbba36ca560961aedec744ab54
+  commit: 152095ab55af8fcbba36ca560961aedec744ab54
   path: agent_skills/first-reader
   published_path: skills/local/first-reader
   license: Apache-2.0

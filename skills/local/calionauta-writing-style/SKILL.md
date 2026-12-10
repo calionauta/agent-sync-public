@@ -302,8 +302,9 @@ hedge inventories, and worked substitutions. Read
 
 ## 15. Hygiene genérica (delegated to no-ai-slop)
 
-Generic tells (banned vocabulary, rule-of-three, uniform sentences,
-parataxis, em-dash/exclamation discipline, passive, markdown slop) live in
+Generic tells (banned vocabulary — delve/foster/leverage/robust/
+elevate…, binary contrasts, colon reveals, importance puffery, weasel
+attribution, synonym cycling, summary-recap endings, em dashes) live in
 `no-ai-slop` ("Words to cut" + "Patterns to cut", then its `eval.md`).
 Run it first.
 Voice-specific tells enforced here even when it is absent:
@@ -311,8 +312,11 @@ Voice-specific tells enforced here even when it is absent:
 trailing `-ing` (`mostrando que`), throat-clearing (`here's the thing`),
 rhetorical stacks (max 1/piece). Code-switching rule is a hard floor
 (§17.2). Where the two overlap, voice wins: `no-ai-slop` bans "dramatic
-fragmentation" → §14.4 keeps one fragment per ~5 sentences (never 3 in a
-row); it allows 1-2 em dashes in a long draft → §4/§14 keeps zero.
+fragmentation" → §4 forbids fragments outright, but §16 calibrates §§1-13
+by context (one per ~5 sentences in a personal essay, aggressive in a
+tweet), and the palette caps prose fragments at never three in a row —
+apply §16's rate, not §4's blanket ban. It allows 1-2 em dashes in a long
+draft → §4/§14 keeps zero.
 Lowercase §1 has no external equivalent and always wins. Everything else
 in `no-ai-slop` (empty adverbs, weasel attribution, faux-insight setups,
 synonym cycling, summary-recap endings) is compatible — apply it as
