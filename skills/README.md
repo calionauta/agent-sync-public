@@ -30,6 +30,7 @@ Published from [agent-sync-public](https://github.com/calionauta/agent-sync-publ
 - calionauta-writing-style
 - first-reader
 - last30days
+- no-ai-slop
 - stelow-product-ads
 - stelow-product-business-models
 - stelow-product-codebase-critique

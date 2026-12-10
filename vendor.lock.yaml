@@ -5,9 +5,18 @@ vendored:
   commit: 6c16b23f1bacd0fdf240bb5141ef45e59e82c306
   path: agent_skills/first-reader
   published_path: skills/local/first-reader
+  license: Apache-2.0
 - name: last30days
   url: https://github.com/mvanhorn/last30days-skill
   ref: v3.30.0
   commit: 7fac0fc31ba5212b5ddaa29252d9f7148cec8423
   path: skills/last30days
   published_path: skills/local/last30days
+  license: MIT
+- name: no-ai-slop
+  url: https://github.com/petergyang/no-ai-slop
+  ref: '000650b156983f5159695b441477f4e63b25dc85'
+  commit: 000650b156983f5159695b441477f4e63b25dc85
+  path: skills/no-ai-slop
+  published_path: skills/local/no-ai-slop
+  license: MIT

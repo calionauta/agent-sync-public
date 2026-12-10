@@ -4,7 +4,7 @@ description: >
   Apply owner's lowercase confessional writing style (draft + checklist edit,
   hard floors, never invent bio facts). Triggers when user says "escreve no
   meu estilo", "writing style", "style guidelines", "write/draft post, note,
-  tweet, essay". Generic AI-slop cleanup delegates to anti-ai-slop-writing;
+  tweet, essay". Generic AI-slop cleanup delegates to no-ai-slop;
   pre-publish beta-read of long prose delegates to first-reader. Published
   text carries on-behalf attribution block.
 version: 2.0.0
@@ -36,7 +36,7 @@ draft, checklist edit, optional beta-read gate.
 **v2.0 changes from v1.6:**
 - core cut from 886 to <500 lines; detail moved to `references/`
   (`examples.md`, `technical-formats.md`, `human-voice-palette.md`).
-- generic slop hunting delegated to `anti-ai-slop-writing` (§15).
+- generic slop hunting delegated to `no-ai-slop` (§15).
   install if missing (see Dependencies).
 - pre-publish experience check delegated to `first-reader` (Pass 3).
   install if missing. never rewrites; reports where reading broke.
@@ -70,7 +70,7 @@ rhythm, and tone rules apply identically regardless of language.
 2. Write applying §§1-16 freely. Do not second-guess. Let voice find itself.
 
 **Pass 2 — edit (required):**
-1. If `anti-ai-slop-writing` is installed, run its edit/detect pass first
+1. If `no-ai-slop` is installed, run its edit/detect pass first
    (generic hygiene: banned words, structural tells).
 2. Re-read against §18 checklist. A-group (hard floors) are blockers.
    B-group 3+ fails → revise. Do not deliver the first draft.
@@ -86,15 +86,16 @@ Skip for tweets, reference docs, changelogs, private notes.
 ```bash
 test -d ~/.agents/skills/first-reader || \
   npx skills add calionauta/agent-sync-public -s "first-reader" -g -y
-test -d ~/.agents/skills/anti-ai-slop-writing || \
-  npx -y skills add https://github.com/jalaalrd/anti-ai-slop-writing/tree/main/skills/anti-ai-slop-writing -g -y
+test -d ~/.agents/skills/no-ai-slop || \
+  npx skills add calionauta/agent-sync-public -s "no-ai-slop" -g -y
 ```
 
-`first-reader` is vendored in this repo (Apache-2.0, see
-`skills/local/first-reader/`). `anti-ai-slop-writing` has no declared
-upstream license, so it is fetched at runtime, not redistributed here.
-If offline or install fails, this skill is self-sufficient: §15 summary
-covers the voice-specific tells, Pass 3 is skipped.
+Both are vendored in this repo (`skills/local/first-reader/`,
+`skills/local/no-ai-slop/`) and pinned in `vendor.lock.yaml`.
+Upstream: Apache-2.0 (Shubhamsaboo/awesome-llm-apps) and MIT
+(petergyang/no-ai-slop). If offline or install fails, this skill is
+self-sufficient: §15 summary covers the voice-specific tells, Pass 3 is
+skipped.
 
 ## 0. Pre-flight (BEFORE drafting)
 
@@ -299,18 +300,36 @@ Load `references/human-voice-palette.md` for the full verb lists,
 hedge inventories, and worked substitutions. Read
 `references/examples.md` before drafting in pt-BR.
 
-## 15. Hygiene genérica (delegated to anti-ai-slop-writing)
+## 15. Hygiene genérica (delegated to no-ai-slop)
 
 Generic tells (banned vocabulary, rule-of-three, uniform sentences,
 parataxis, em-dash/exclamation discipline, passive, markdown slop) live in
-`anti-ai-slop-writing` (`references/banned-words.md`). Run it first.
+`no-ai-slop` ("Words to cut" + "Patterns to cut", then its `eval.md`).
+Run it first.
 Voice-specific tells enforced here even when it is absent:
 `vale destacar / em suma / concluindo`, colon reveals (`o detalhe:`),
 trailing `-ing` (`mostrando que`), throat-clearing (`here's the thing`),
 rhetorical stacks (max 1/piece). Code-switching rule is a hard floor
-(§17.2). Conflict table: `pick a side` → ignored here, §3/§14.2 hedges win;
-`use semicolons` → allowed but §4 period-break wins; lowercase §1 has no
-external equivalent and always wins.
+(§17.2). Where the two overlap, voice wins: `no-ai-slop` bans "dramatic
+fragmentation" → §14.4 keeps one fragment per ~5 sentences (never 3 in a
+row); it allows 1-2 em dashes in a long draft → §4/§14 keeps zero.
+Lowercase §1 has no external equivalent and always wins. Everything else
+in `no-ai-slop` (empty adverbs, weasel attribution, faux-insight setups,
+synonym cycling, summary-recap endings) is compatible — apply it as
+written.
+
+**External catalog for newer tells.** The Wikipedia field guide
+`https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing` is the most
+current inventory of LLM tells (it self-dates: "as of October 2026…")
+and lists new patterns this skill does not carry — undue significance and
+legacy puffery, hedging disclaimers about sources, "has shaped
+discussions about X", over-attribution to media coverage, emphasis on
+primary-source identification, online-presence boilerplate. Consult it
+when a draft feels AI-ish but matches nothing above. Two constraints: it
+is **descriptive, not prescriptive** — it says outright that fixing the
+signs alone "could just make detection harder", so the editing procedure
+stays in this skill and `no-ai-slop`; and it is **CC BY-SA 4.0**, so link
+to it, never paste its text into this repo (which is MIT).
 
 ## 16. Context calibration
 
@@ -472,7 +491,7 @@ never the first draft, floors checked.
 - "revisa esse rascunho no meu estilo"
 
 ### Should NOT activate
-- "is this AI slop?" without voice request (use `anti-ai-slop-writing` detect)
+- "is this AI slop?" without voice request (use `no-ai-slop` detect)
 - "will readers finish this?" on a finished draft (use `first-reader`)
 - "publish this draft to substack" mechanics (use `calionauta-substack-publish`)
 - "review this code" (not a writing task)
