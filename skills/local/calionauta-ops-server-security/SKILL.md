@@ -1,15 +1,8 @@
 ---
 name: calionauta-ops-server-security
 description: >
-  [calionauta] Server security audit and hardening for private servers behind Tailscale.
-  Use when: auditing server security, hardening SSH/firewall/Docker, checking for
-  vulnerabilities, setting up fail2ban, reviewing port exposure, responding to
-  security alerts, or storing API tokens/secrets on the server.
-  Covers 7 layers: CloudFlare, UFW, Tailscale, SSH, Docker, Application, Secrets.
-  Triggers: "server security", "security audit", "harden server", "SSH hardening",
-  "firewall rules", "UFW config", "fail2ban", "port security", "Docker security",
-  "vulnerability check", "security review", "API token", "secrets storage",
-  "~/.secrets", "env vars".
+  Audit and harden the deploy host: which commands to run, what to check,
+  and how API tokens are stored. Load before changing an exposed surface.
 
 metadata:
   frequency: rare
@@ -21,7 +14,6 @@ disable-model-invocation: true
 # Server Security Audit & Hardening
 
 6-layer security model for private servers behind Tailscale.
-
 ## Security Layers
 
 ```
@@ -36,7 +28,6 @@ Internet → CloudFlare → UFW → Tailscale → SSH → Docker → App
 | 4. SSH | Authentication, access control | OpenSSH / Tailscale SSH |
 | 5. Docker | Container isolation, socket security | Docker Engine |
 | 6. Application | Process isolation, env vars, volumes | Docker Compose |
-
 ## Required Stack
 
 ```bash
@@ -50,7 +41,6 @@ fail2ban           # (optional) Brute-force protection
 # SSH config
 openssh-server     # SSH daemon
 ```
-
 ## Audit Commands
 
 ### Layer 2: UFW
@@ -132,127 +122,6 @@ for the Node `upgrade` event: `http.request` does not emit `response` on
 `101 Switching Protocols`, so a plain HTTP pipe proxy silently drops chat/MCP
 WebSockets (stuck "Connecting..." placeholder). Template: `stack/<app>/*-proxy.js`
 in server-blueprint (auto-synced by `sync-config.sh`).
-
-## Vulnerability Categories
-
-### Critical (fix immediately)
-
-| Issue | Risk | Fix |
-|---|---|---|
-| `PermitRootLogin yes` | Root SSH access | Set to `no` |
-| `PasswordAuthentication yes` | Brute force risk | Set to `no` |
-
-### Medium (fix soon)
-
-| Issue | Risk | Fix |
-|---|---|---|
-| `X11Forwarding yes` | Display hijacking | Set to `no` |
-| Processes on `0.0.0.0` | Port exposure | Bind to `127.0.0.1` or `tailscale0` |
-| No fail2ban | No brute-force protection | Install + configure |
-
-### Low (consider)
-
-| Issue | Risk | Fix |
-|---|---|---|
-| No `AllowUsers` | Any user can SSH | Add `AllowUsers deploy` |
-| No log monitoring | Missed intrusion attempts | Set up log alerts |
-
-## Hardening Checklist
-
-### SSH Hardening
-
-```bash
-# Add to /etc/ssh/sshd_config
-PermitRootLogin no
-PasswordAuthentication no
-X11Forwarding no
-MaxAuthTries 3
-LoginGraceTime 30
-AllowUsers deploy
-
-# Restart SSH
-sudo systemctl restart ssh
-```
-
-### UFW Hardening
-
-```bash
-# Verify rules
-sudo ufw status numbered
-
-# Remove any overly permissive rules
-sudo ufw delete <rule-number>
-
-# Rate limiting (optional)
-sudo ufw limit 22/tcp
-```
-
-### Docker Hardening
-
-```bash
-# Restrict socket access
-sudo chmod 660 /var/run/docker.sock
-sudo chown root:docker /var/run/docker.sock
-
-# No privileged containers
-docker inspect <container> | grep Privileged
-# Expected: false
-
-# Read-only rootfs (optional)
-docker run --read-only ...
-```
-
-### fail2ban (optional)
-
-```bash
-sudo apt install fail2ban
-sudo systemctl enable fail2ban
-
-# Configure
-cat > /etc/fail2ban/jail.local << 'EOF'
-[sshd]
-enabled = true
-port = 22,2222
-filter = sshd
-logpath = /var/log/auth.log
-maxretry = 3
-bantime = 3600
-EOF
-
-sudo systemctl restart fail2ban
-```
-
-## Examples
-
-### Example 1: Full audit
-
-```bash
-# Run all checks
-echo "=== UFW ===" && sudo ufw status verbose
-echo "=== SSH ===" && grep -E "PermitRootLogin|PasswordAuthentication|X11Forwarding" /etc/ssh/sshd_config
-echo "=== Tailscale ===" && tailscale status
-echo "=== Docker ===" && docker ps --format "{{.Names}}: {{.Ports}}"
-echo "=== Ports ===" && sudo ss -tlnp | grep -E "0\.0\.0\.0"
-```
-
-### Example 2: Fix critical vulnerabilities
-
-```bash
-# Fix SSH (run as root)
-sudo sed -i 's/PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
-sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
-sudo sed -i 's/X11Forwarding yes/X11Forwarding no/' /etc/ssh/sshd_config
-sudo systemctl restart ssh
-```
-
-### Example 3: Check for exposed ports
-
-```bash
-# Find processes listening on 0.0.0.0
-sudo ss -tlnp | grep "0\.0\.0\.0" | awk '{print $NF, $4}'
-# Should only show: sshd (22), caddy (80,443)
-```
-
 ## API Token Storage (3-Layer Model)
 
 API tokens (Cloudflare, OpenAI, GitHub) must live outside the repo and outside `/etc/`. Convention: owner-only files under `~/.secrets/`, loaded by scripts via `source`. KISS, DRY, convention over configuration. Applies to any deploy user on any server.
@@ -334,46 +203,8 @@ git -C ~/mercury-docker log -p | grep -iE "api[_-]?key|token=|secret=" | head
 - Tokens in shell history (use `set +o history` before pasting, or editor)
 - Long-lived tokens (>30 days TTL) without rotation schedule
 - Tokens with broader scope than the task needs
+## Hardening reference
 
-## Edge Cases
-
-### Server is public (no Tailscale)
-- UFW must allow SSH on standard port (22) from specific IPs
-- Consider fail2ban for brute-force protection
-- Use key-based auth only (no passwords)
-
-### Multiple deploy users
-- Each user needs separate `command=` in authorized_keys
-- Use `AllowUsers` to whitelist all deploy users
-- Verify each user's Docker group membership
-
-### Root access needed temporarily
-- Use `sudo` from deploy user instead of PermitRootLogin
-- Add deploy user to sudoers: `deploy ALL=(ALL) NOPASSWD: /usr/bin/docker`
-- Never leave PermitRootLogin yes permanently
-
-### Container exposes ports
-- Check `docker-compose.yml` for `ports:` section
-- Bind to `127.0.0.1:host_port` instead of `host_port:host_port`
-- Use UFW to block if needed
-
-## Test Cases
-
-### Should
-
-- [ ] UFW active with default deny incoming
-- [ ] SSH only accessible via Tailscale (port 22, 2222)
-- [ ] PermitRootLogin set to no
-- [ ] PasswordAuthentication set to no
-- [ ] Deploy user is non-root with docker group
-- [ ] Deploy SSH key has command= restriction
-- [ ] Docker socket owned by root:docker
-- [ ] No processes listening on 0.0.0.0 for internal services
-
-### Should NOT
-
-- [ ] Root should NOT be able to SSH directly
-- [ ] Password auth should NOT be enabled
-- [ ] Internal services should NOT bind to 0.0.0.0
-- [ ] Deploy user should NOT have shell access
-- [ ] Docker socket should NOT be world-readable
+The full baseline (SSH, firewall, kernel, container limits, per-service files)
+is in `references/hardening-reference.md`. Read it when you are about to change
+an exposed surface, not on every audit.
