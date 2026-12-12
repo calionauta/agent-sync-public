@@ -32,7 +32,7 @@ question({
     options: [
       // Populate dynamically from ~/.ssh/config
       // Example:
-      { label: "server.renatocaliari.com (100.120.175.47)", description: "Servidor Ubuntu com Docker" },
+      { label: "server.example.com (100.64.0.10)", description: "Servidor Ubuntu com Docker" },
     ]
     // "Type your own answer" comes automatically
   }]
