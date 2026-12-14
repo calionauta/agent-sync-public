@@ -3,14 +3,17 @@ name: calionauta-substack-publish
 description: >
   Publish drafts and posts to the owner's Substack publication
   (${SUBSTACK_PUBLICATION_URL} — handle ${OWNER_HANDLE}, user_id ${SUBSTACK_USER_ID}).
-  All operations go through the agent's MCP client as `substack-<tool>`
-  (aggregated by the Bifrost /mcp gateway on the server — one endpoint, no
-  CLI wrapper). The 27 substack-* tools include create_draft_post,
+  All operations go through the agent's MCP client as `substack-<tool>` —
+  one endpoint, no CLI wrapper. The gateway is the Executor MCP server on the
+  host, which has to expose the substack tools before they can be called.
+  While it does not, edit drafts and posts through the logged-in browser
+  instead; the editor is ProseMirror and ignores markdown (see "Editor format
+  limits" below). The 27 substack-* tools include create_draft_post,
   update_draft, set_post_body, publish_draft, list_posts, get_draft,
   get_publication_stats, list_publication_tags, upload_image, and more.
   Only report what a tool returns; never fabricate draft ids, slugs, or
   publish results. NEVER publish without explicit user confirmation.
-version: 4.1.0
+version: 4.1.1
 category: publishing
 categories:
   - publishing
@@ -85,7 +88,8 @@ through setup, printing exactly this:
 Never fabricate values to make the check pass; never echo cookie contents.
 
 Publish drafts and posts to the owner's Substack publication via the
-`substack-*` MCP tools (aggregated by Bifrost `/mcp`; no CLI wrapper).
+`substack-*` MCP tools served by the Executor gateway (no CLI wrapper), or the
+logged-in browser when those tools are not installed.
 
 ## Publication identity
 
