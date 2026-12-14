@@ -120,7 +120,7 @@ list). The portable, sanitized mirror lives in the server-blueprint repo at
 - **Engram** — agent memory via plugin `gentle-engram` (hooks + tools nativos
   `mem_*`). Store canônico no server.calionauta.com: `ENGRAM_URL=http://100.120.175.47:7438`
   (Tailscale serve, em ~/.zshenv). NÃO existe agentmemory/extensão HTTP :3111.
-  Fallback interativo: bifrost MCP → `executeToolCode` → `engram.mem_*`.
+  Fallback interativo: MCP do Executor → `executeToolCode` → `engram.mem_*`.
 
   Hooks automáticos: recall injetado a cada prompt (`before_agent_start`),
   captura passiva (`tool_execution_end`), recovery pós-compactação.
