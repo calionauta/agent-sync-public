@@ -20,3 +20,10 @@ vendored:
   path: skills/no-ai-slop
   published_path: skills/local/no-ai-slop
   license: MIT
+- name: muse-xkit
+  url: https://github.com/Jonnyhlkw/muse-xkit
+  ref: 72602c6dbecf3ae7927119e6e5e00788a8701705
+  commit: 72602c6dbecf3ae7927119e6e5e00788a8701705
+  path: skills
+  published_path: skills/local/muse-xkit
+  license: MIT

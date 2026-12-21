@@ -23,6 +23,8 @@ Published from [agent-sync-public](https://github.com/calionauta/agent-sync-publ
 - calionauta-substack-publish
 - calionauta-windmill-orchestration
 - calionauta-writing-style
+- fx-embed
+- muse-xkit
 - first-reader
 - last30days
 - no-ai-slop
