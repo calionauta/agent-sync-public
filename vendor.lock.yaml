@@ -8,8 +8,8 @@ vendored:
   license: Apache-2.0
 - name: last30days
   url: https://github.com/mvanhorn/last30days-skill
-  ref: v3.30.0
-  commit: 7fac0fc31ba5212b5ddaa29252d9f7148cec8423
+  ref: v5.1.1
+  commit: efda968391308b2a9427433f9559650de0661f72
   path: skills/last30days
   published_path: skills/local/last30days
   license: MIT

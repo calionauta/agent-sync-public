@@ -19,9 +19,6 @@ Published from [agent-sync-public](https://github.com/calionauta/agent-sync-publ
 - calionauta-ops-verify-ci
 - calionauta-questions-quality
 - calionauta-skill-validator
-- calionauta-social-engage
-- calionauta-social-listening
-- calionauta-social-publish
 - calionauta-sommelier-ia-diagnostico
 - calionauta-substack-publish
 - calionauta-windmill-orchestration
