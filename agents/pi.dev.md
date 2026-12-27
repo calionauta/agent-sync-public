@@ -51,10 +51,10 @@
 | Writing for publication (posts, public text — confirm first, on-behalf attribution) | `writing-style` |
 
 ### Skill Prefix Convention
-- `cali-coding-*` — práticas/padrões de escrita de código (standards, go-stack, starhtml)
-- `cali-code-*` — ferramentas de análise de código existente (navigation)
-- `cali-cross-cutting-*` — regras transversais (debug)
-- `cali-ops-*` — operações (deploy, security, package-audit)
+- `cali-coding-*` — coding practices and standards (standards, go-stack, starhtml)
+- `cali-code-*` — existing-codebase analysis tools (navigation)
+- `cali-cross-cutting-*` — cross-cutting rules (debug)
+- `cali-ops-*` — operations (deploy, security, package-audit)
 
 ### Project-Level AGENTS.md
 
@@ -89,7 +89,7 @@ LLMs are trained on human data that **systematically overestimates implementatio
 
 ### Post-Execution Verification
 
-- In Blood repositories with `bandage.toml`, run `bandage --fail-on warn` alongside `blood check` and `blood test` before committing or finishing (never add `bandage-ignore-next-line` without a concrete reason).
+- In Blood repositories with `bandage.toml`, run `bandage --fail-on warn` alongside `blood check` and `blood test` before committing or finishing. Run `blood lint` on edited files and resolve warnings and applicable advice; keep touched functions within `bandage` complexity limits (`bandage complexity`). Never silence real findings with `blood-lint.json` allow lists or unjustified `bandage-ignore-next-line` comments.
 
 ### Releases & Changelog
 Tag + GitHub Release go together — never tag-only. `CHANGELOG.md` (Keep a Changelog format) is the canonical source for release notes; generate `gh release` notes FROM the changelog, not in parallel. Use [`/skill:cali-ops-github-releases`](/skill:cali-ops-github-releases) for the full workflow.
@@ -119,15 +119,15 @@ list). The portable, sanitized mirror lives in the server-blueprint repo at
 - `pi-cache-optimizer` — KV cache hit-rate optimizer.
 - `pi-tasks` — persistent task list (TaskCreate/TaskList).
 - `pi-supervisor` — conversation supervisor (start_supervision).
-- **Engram** — agent memory via plugin `gentle-engram` (hooks + tools nativos
-  `mem_*`). Store canônico no server.calionauta.com: `ENGRAM_URL=http://100.120.175.47:7438`
-  (Tailscale serve, em ~/.zshenv). NÃO existe agentmemory/extensão HTTP :3111.
-  Fallback interativo: MCP do Executor → `executeToolCode` → `engram.mem_*`.
+- **Engram** — agent memory via the `gentle-engram` plugin (hooks + native `mem_*`
+  tools). Canonical store on `server.calionauta.com`: `ENGRAM_URL=http://100.120.175.47:7438`
+  (Tailscale serve, in `~/.zshenv`). There is NO agentmemory/HTTP extension on `:3111`.
+  Interactive fallback: Executor MCP → `executeToolCode` → `engram.mem_*`.
 
-  Hooks automáticos: recall injetado a cada prompt (`before_agent_start`),
-  captura passiva (`tool_execution_end`), recovery pós-compactação.
-  O modelo ainda deve chamar `mem_save` após bugfixes/decisões/descobertas
-  e `mem_session_summary` antes de encerrar sessão. NEVER store secrets.
+  Automatic hooks: recall injected on each prompt (`before_agent_start`),
+  passive capture (`tool_execution_end`), and post-compaction recovery.
+  The model should still call `mem_save` after bugfixes/decisions/discoveries
+  and `mem_session_summary` before ending a session. NEVER store secrets.
 
 ---
 ## Secrets Management — server.calionauta.com convention
@@ -144,7 +144,7 @@ When working with the `server.calionauta.com` server (Tailscale `100.120.175.47`
 
 - **Server side**: `/home/deploy/.secrets/` (chmod 700) containing `<service>.env` files (chmod 600).
 - **Client side**: connect via the Tailscale alias in `~/.ssh/config` as the deploy user (e.g. `deploy@server.calionauta.com`).
-- **Memória**: **Engram** (SQLite `~/.engram/engram.db`, daemon :7437; no server e local). Guarda fatos não-sensíveis (paths, containers, scripts). NEVER store actual secrets.
+- **Memory**: **Engram** (SQLite `~/.engram/engram.db`, daemon `:7437`; on server and local). Stores non-sensitive facts (paths, containers, scripts). NEVER store actual secrets.
 
 ### How to use them
 
