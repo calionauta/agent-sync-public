@@ -89,6 +89,8 @@ LLMs are trained on human data that **systematically overestimates implementatio
 
 ### Post-Execution Verification
 
+- In Blood repositories with `bandage.toml`, run `bandage --fail-on warn` alongside `blood check` and `blood test` before committing or finishing (never add `bandage-ignore-next-line` without a concrete reason).
+
 ### Releases & Changelog
 Tag + GitHub Release go together — never tag-only. `CHANGELOG.md` (Keep a Changelog format) is the canonical source for release notes; generate `gh release` notes FROM the changelog, not in parallel. Use [`/skill:cali-ops-github-releases`](/skill:cali-ops-github-releases) for the full workflow.
 
